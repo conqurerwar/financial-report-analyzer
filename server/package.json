@@ -20,8 +20,5 @@
     "mongoose": "^8.10.1",
     "multer": "^2.0.1",
     "pdfjs-dist": "^4.10.38"
-  },
-  "optionalDependencies": {
-    "@huggingface/transformers": "^3.4.0"
   }
 }

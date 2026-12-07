@@ -1,4 +1,5 @@
 const TOKEN_KEY = 'artha_ai_token';
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
 export function getStoredToken() {
   return localStorage.getItem(TOKEN_KEY) || '';
@@ -22,7 +23,7 @@ export async function apiFetch(path, options = {}) {
     ...(options.headers || {}),
   };
 
-  const res = await fetch(path, { ...options, headers });
+  const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
   const data = await res.json().catch(() => ({}));
 
   if (!res.ok) {
@@ -36,7 +37,7 @@ export async function streamAskAI(
   { onMeta = () => {}, onStatus = () => {}, onToken = () => {}, onDone = () => {}, onError = () => {} }
 ) {
   const token = getStoredToken();
-  const res = await fetch('/api/chat/ask?stream=true', {
+  const res = await fetch(`${API_BASE}/api/chat/ask?stream=true`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

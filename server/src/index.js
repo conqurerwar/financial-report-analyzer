@@ -1,3 +1,6 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -10,12 +13,27 @@ import chatRoutes from './routes/chat.routes.js';
 import compareRoutes from './routes/compare.routes.js';
 import { errorHandler, notFoundHandler } from './middleware/error.middleware.js';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 const app = express();
 
-app.use(helmet({ crossOriginResourcePolicy: false }));
+const allowedOrigins = env.clientUrl
+  .split(',')
+  .map((o) => o.trim().replace(/\/$/, ''))
+  .filter(Boolean);
+
+app.use(helmet({ crossOriginResourcePolicy: false, contentSecurityPolicy: false }));
 app.use(
   cors({
-    origin: env.clientUrl,
+    origin(origin, cb) {
+      if (!origin) return cb(null, true);
+      const normalized = origin.replace(/\/$/, '');
+      if (allowedOrigins.includes('*') || allowedOrigins.includes(normalized)) {
+        return cb(null, true);
+      }
+      return cb(new Error(`CORS blocked for origin: ${origin}`));
+    },
     credentials: true,
   })
 );
@@ -41,7 +59,19 @@ app.use('/api/reports', reportRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/compare', compareRoutes);
 
-app.use(notFoundHandler);
+app.use('/api', notFoundHandler);
+
+// Serve built React frontend if present (supports single-service Render/Railway deploy)
+const clientDistDir = path.resolve(__dirname, '../../client/dist');
+if (fs.existsSync(path.join(clientDistDir, 'index.html'))) {
+  app.use(express.static(clientDistDir));
+  app.get('*', (_req, res) => {
+    res.sendFile(path.join(clientDistDir, 'index.html'));
+  });
+} else {
+  app.use(notFoundHandler);
+}
+
 app.use(errorHandler);
 
 async function startServer() {
