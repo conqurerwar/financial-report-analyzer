@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #000000;
+    color: #f5f5f5;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Matte black scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Institutional markdown prose inside AI responses */
+.ai-prose h1, .ai-prose h2, .ai-prose h3 {
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.015em;
+  margin-top: 0.95rem;
+  margin-bottom: 0.45rem;
+}
+.ai-prose h2 { font-size: 1.02rem; }
+.ai-prose h3 { font-size: 0.94rem; }
+.ai-prose p { margin-bottom: 0.6rem; line-height: 1.65; color: #d4d4d4; }
+.ai-prose ul, .ai-prose ol { margin: 0.4rem 0 0.7rem 1.25rem; color: #d4d4d4; }
+.ai-prose ul { list-style-type: disc; }
+.ai-prose ol { list-style-type: decimal; }
+.ai-prose li { margin-bottom: 0.28rem; line-height: 1.55; }
+.ai-prose strong { color: #ffffff; font-weight: 600; }
+.ai-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.8rem 0;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+.ai-prose th, .ai-prose td {
+  border: 1px solid #262626;
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+}
+.ai-prose th {
+  background: #121212;
+  color: #f5f5f5;
+  font-weight: 600;
+}
+.ai-prose td {
+  background: #060606;
+}
